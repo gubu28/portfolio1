@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Luxury Portfolio of Guberan S - Web Developer, Designer & Engineer. Explore skills, projects, and resume.">
+  <meta name="author" content="Guberan S">
+  <title>GUBERAN S - Luxury Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0e0e0e, #1c1c1c);
+      color: #f5f5f5;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      padding: 70px 20px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header h1 {
+      font-size: 3.5em;
+      background: linear-gradient(90deg, gold, #ffdf70, gold);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 3s linear infinite;
+      letter-spacing: 3px;
+    }
+
+    @keyframes shine {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    header p {
+      font-size: 1.3em;
+      color: #ccc;
+      font-style: italic;
+      margin-top: 10px;
+    }
+    nav {
+      margin-top: 30px;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 18px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.05em;
+      position: relative;
+      padding-bottom: 6px;
+      transition: color 0.4s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background: gold;
+      transition: width 0.4s ease;
+    }
+
+    nav a:hover {
+      color: gold;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+    section {
+      padding: 100px 20px;
+      max-width: 1100px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 1s ease;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.8em;
+      margin-bottom: 50px;
+      color: gold;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      width: 100px;
+      height: 3px;
+      background: gold;
+      display: block;
+      margin: 15px auto 0;
+      border-radius: 5px;
+    }
+    .about img {
+      width: 300px;
+      border: 5px solid gold;
+      border-radius: 15px;
+      display: block;
+      margin: 30px auto;
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+      transition: transform 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    .about img:hover {
+      transform: scale(1.08) rotate(2deg);
+      box-shadow: 0 20px 40px rgba(255, 215, 0, 0.5);
+    }
+
+    .about p {
+      text-align: center;
+      font-size: 1.15em;
+      color: #ccc;
+      max-width: 750px;
+      margin: 20px auto 0;
+      line-height: 1.9;
+    }
+
+    /* Skills */
+    .skills ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: center;
+      list-style: none;
+    }
+
+    .skills li {
+      background: gold;
+      color: black;
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-weight: bold;
+      font-size: 1.1em;
+      transition: transform 0.4s, background 0.4s, box-shadow 0.4s;
+    }
+
+    .skills li:hover {
+      background: #ffdf70;
+      transform: translateY(-8px) scale(1.1);
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.5);
+    }
+    .projects .project {
+      margin-bottom: 70px;
+      text-align: center;
+    }
+
+    .projects img {
+      width: 100%;
+      max-width: 700px;
+      border-radius: 12px;
+      border: 2px solid gold;
+      box-shadow: 0 12px 25px rgba(255, 215, 0, 0.15);
+      transition: transform 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    .projects img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 25px 50px rgba(255, 215, 0, 0.3);
+    }
+    .resume {
+      text-align: center;
+    }
+
+    .resume a {
+      background: linear-gradient(90deg, gold, #ffdf70, gold);
+      background-size: 200% auto;
+      color: black;
+      text-decoration: none;
+      padding: 16px 35px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 1.1em;
+      transition: transform 0.4s ease;
+      display: inline-block;
+      animation: gradientMove 3s infinite linear;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0%; }
+      100% { background-position: 200%; }
+    }
+
+    .resume a:hover {
+      transform: scale(1.1) translateY(-4px);
+      box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+    }
+    .contact {
+      text-align: center;
+      background: #111;
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.1);
+    }
+
+    .contact a {
+      color: white;
+      font-size: 2em;
+      margin: 0 15px;
+      transition: transform 0.4s, color 0.4s, text-shadow 0.4s;
+      display: inline-block;
+    }
+
+    .contact a:hover {
+      color: gold;
+      transform: scale(1.2) rotate(8deg);
+      text-shadow: 0 0 15px gold;
+    }
+    footer {
+      background: #000;
+      color: #888;
+      text-align: center;
+      padding: 30px 10px;
+      font-size: 0.9em;
+    }
+
+    footer a {
+      color: gold;
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      nav a {
+        display: block;
+        margin: 10px 0;
+      }
+
+      header h1 {
+        font-size: 2.2em;
+      }
+
+      .about img {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>GUBERAN S</h1>
+    <p>Luxury Web Developer | Designer | Engineer</p>
+    <nav role="navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main role="main">
+
+    <section id="about" class="about">
+      <h2>About Me</h2>
+      <img src="WhatsApp Image 2025-09-30 at 12.21.09_db71248f.jpg" alt="Portrait of Guberan S" />
+      <p>
+        I’m Guberan, a web developer who believes in quality, elegance, and user-centric design. I craft premium digital experiences with a keen eye for detail and luxury aesthetics.
+      </p>
+    </section>
+
+    <section id="skills" class="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>Java</li>
+        <li>SQL</li>
+        <li>React</li>
+        <li>MongoDB</li>
+        <li>Python</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="projects">
+      <h2>Projects</h2>
+      <div class="project">
+        <h3 style="color: #f5f5f5;">Portfolio Website</h3>
+        <p style="color: #ccc;">A luxurious personal portfolio built using only HTML and CSS with premium UI/UX styling.</p>
+        <img src="D:\web technology\pratices\Screenshot 2025-07-30 105848.png" alt="Screenshot of Guberan's portfolio project" />
+      </div>
+    </section>
+
+    <section id="resume" class="resume">
+      <h2>Resume</h2>
+      <p style="color: #ccc;">Download my updated professional resume below:</p>
+      <a href="Resume in internship.pdf" download>Download Resume</a>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <a href="Resume in internship.pdf" target="_blank"> <i class="fas fa-envelope"></i></a>
+      <a href="http://www.linkedin.com/in/guberan-s-4b8702309" target="_blank">
+        <i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com/gubu28"  target="_blank">
+        <i class="fab fa-github"></i>
+      </a>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <p>&copy; 2025 GUBERAN. All rights reserved.</p>
+  </footer>
+  <script>
+    const sections = document.querySelectorAll("section");
+    const reveal = () => {
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+          sec.classList.add("show");
+        }
+      });
+    };
+    window.addEventListener("scroll", reveal);
+    reveal();
+  </script>
+</body>
+</html>
